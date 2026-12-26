@@ -981,10 +981,10 @@ export component OnePage inherits Rectangle {
             }
         }
 
-        // Bottom left: the version, which opens About.
+        // Bottom left: the version, which opens About, above the QR group.
         Rectangle {
             x: 2.2rem;
-            y: root.height - self.height - 1.8rem;
+            y: corner.y - self.height - 0.6rem;
             width: about.preferred-width;
             height: 2rem;
             about := HorizontalLayout {
@@ -1013,14 +1013,29 @@ export component OnePage inherits Rectangle {
             }
         }
 
-        // Bottom right: a QR code for the phone (and a click for this PC) to the website's coffee
+        // Bottom left: a QR code for the phone (and a click for this PC) to the website's coffee
         // and download sections.
         corner := HorizontalLayout {
-            x: parent.width - self.width - 2rem;
-            y: root.height - self.height - 1.6rem;
+            x: 2.2rem;
+            y: root.height - self.height - 1.8rem;
             width: self.preferred-width;
             height: 4.3rem;
             spacing: 0.9rem;
+            Rectangle {
+                width: 4.3rem;
+                Image {
+                    source: @image-url("icons/website-qr.svg");
+                    width: 4.3rem;
+                    height: 4.3rem;
+                    image-rendering: pixelated;
+                }
+                TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => {
+                        root.open-website("coffee");
+                    }
+                }
+            }
             VerticalLayout {
                 alignment: end;
                 spacing: 0.3rem;
@@ -1028,7 +1043,6 @@ export component OnePage inherits Rectangle {
                     width: coffee.preferred-width;
                     height: 2rem;
                     coffee := HorizontalLayout {
-                        alignment: end;
                         spacing: 0.5rem;
                         VerticalLayout {
                             alignment: center;
@@ -1060,7 +1074,6 @@ export component OnePage inherits Rectangle {
                         text: "Downloads and updates";
                         color: updates-touch.has-hover ? Theme.accent : Theme.muted;
                         font-size: 1.1rem;
-                        horizontal-alignment: right;
                         vertical-alignment: center;
                     }
                     updates-touch := TouchArea {
@@ -1071,25 +1084,10 @@ export component OnePage inherits Rectangle {
                     }
                 }
             }
-            Rectangle {
-                width: 4.3rem;
-                Image {
-                    source: @image-url("icons/website-qr.svg");
-                    width: 4.3rem;
-                    height: 4.3rem;
-                    image-rendering: pixelated;
-                }
-                TouchArea {
-                    mouse-cursor: pointer;
-                    clicked => {
-                        root.open-website("coffee");
-                    }
-                }
-            }
         }
 
         if root.can-fullscreen: Rectangle {
-            x: corner.x - self.width - 1.6rem;
+            x: parent.width - self.width - 2rem;
             y: root.height - self.height - 1.6rem;
             width: 4rem;
             height: 4rem;
